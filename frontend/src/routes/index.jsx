@@ -10,6 +10,8 @@ import StaffManagementPage from '../pages/admin/StaffManagementPage';
 import AddStaffPage from '../pages/admin/AddStaffPage';
 import EditStaffPage from '../pages/admin/EditStaffPage';
 import StaffDashboardPage from '../pages/staff/StaffDashboardPage';
+import DonorVerificationPage from '../pages/staff/DonorVerificationPage';
+import DonorManagementPage from '../pages/staff/DonorManagementPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 const router = createBrowserRouter([
@@ -62,6 +64,14 @@ const router = createBrowserRouter([
       {
         path: 'dashboard',
         element: <StaffDashboardPage />,
+      },
+      {
+        path: 'donors/verification',
+        element: <DonorVerificationPage />,
+      },
+      {
+        path: 'donors',
+        element: <DonorManagementPage />,
       },
     ],
   },

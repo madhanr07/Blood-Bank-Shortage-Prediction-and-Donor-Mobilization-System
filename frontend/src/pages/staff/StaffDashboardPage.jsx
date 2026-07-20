@@ -20,6 +20,7 @@ import {
   Warning as WarningIcon,
   TrendingUp as TrendingUpIcon,
 } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 import { staffDashboardService } from '../../services/staffDashboardService';
 
 const StatCard = ({ title, value, icon, color, subtitle }) => (
@@ -97,6 +98,7 @@ const StaffDashboardPage = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchDashboardStats();
@@ -215,7 +217,8 @@ const StaffDashboardPage = () => {
                 title="Verify Donors"
                 icon={<VerifiedIcon sx={{ fontSize: 32, color: 'success.main' }} />}
                 description="Review and approve pending donor registrations"
-                enabled={false}
+                enabled={true}
+                onClick={() => navigate('/staff/donors/verification')}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
@@ -223,7 +226,8 @@ const StaffDashboardPage = () => {
                 title="Manage Donors"
                 icon={<PeopleIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
                 description="View and manage donor information"
-                enabled={false}
+                enabled={true}
+                onClick={() => navigate('/staff/donors')}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
