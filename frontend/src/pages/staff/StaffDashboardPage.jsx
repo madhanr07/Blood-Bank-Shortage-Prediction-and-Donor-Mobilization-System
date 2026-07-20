@@ -209,7 +209,8 @@ const StaffDashboardPage = () => {
                 title="Record Donation"
                 icon={<BloodtypeIcon sx={{ fontSize: 32, color: 'error.main' }} />}
                 description="Record a new blood donation from a donor"
-                enabled={false}
+                enabled={true}
+                onClick={() => navigate('/staff/donations/record')}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
@@ -235,7 +236,8 @@ const StaffDashboardPage = () => {
                 title="Blood Inventory"
                 icon={<InventoryIcon sx={{ fontSize: 32, color: 'info.main' }} />}
                 description="Monitor and manage blood stock levels"
-                enabled={false}
+                enabled={true}
+                onClick={() => navigate('/staff/inventory')}
               />
             </Grid>
             <Grid item xs={12} sm={6} md={4}>
@@ -243,7 +245,8 @@ const StaffDashboardPage = () => {
                 title="Donation History"
                 icon={<TrendingUpIcon sx={{ fontSize: 32, color: 'secondary.main' }} />}
                 description="View historical donation records"
-                enabled={false}
+                enabled={true}
+                onClick={() => navigate('/staff/donations/history')}
               />
             </Grid>
           </Grid>

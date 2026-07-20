@@ -37,9 +37,9 @@ const menuItems = [
   { text: 'Dashboard', icon: <DashboardIcon />, path: '/staff/dashboard', enabled: true },
   { text: 'Donor Verification', icon: <VerifiedIcon />, path: '/staff/donors/verification', enabled: true },
   { text: 'Donor Management', icon: <PeopleIcon />, path: '/staff/donors', enabled: true },
-  { text: 'Donations', icon: <BloodtypeIcon />, path: '/staff/donations', enabled: false },
-  { text: 'Inventory', icon: <InventoryIcon />, path: '/staff/inventory', enabled: false },
-  { text: 'History', icon: <HistoryIcon />, path: '/staff/history', enabled: false },
+  { text: 'Record Donation', icon: <BloodtypeIcon />, path: '/staff/donations/record', enabled: true },
+  { text: 'Blood Inventory', icon: <InventoryIcon />, path: '/staff/inventory', enabled: true },
+  { text: 'Donation History', icon: <HistoryIcon />, path: '/staff/donations/history', enabled: true },
 ];
 
 const StaffLayout = () => {

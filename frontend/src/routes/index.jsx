@@ -12,6 +12,9 @@ import EditStaffPage from '../pages/admin/EditStaffPage';
 import StaffDashboardPage from '../pages/staff/StaffDashboardPage';
 import DonorVerificationPage from '../pages/staff/DonorVerificationPage';
 import DonorManagementPage from '../pages/staff/DonorManagementPage';
+import RecordDonationPage from '../pages/staff/RecordDonationPage';
+import InventoryDashboardPage from '../pages/staff/InventoryDashboardPage';
+import DonationHistoryPage from '../pages/staff/DonationHistoryPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 const router = createBrowserRouter([
@@ -72,6 +75,18 @@ const router = createBrowserRouter([
       {
         path: 'donors',
         element: <DonorManagementPage />,
+      },
+      {
+        path: 'donations/record',
+        element: <RecordDonationPage />,
+      },
+      {
+        path: 'inventory',
+        element: <InventoryDashboardPage />,
+      },
+      {
+        path: 'donations/history',
+        element: <DonationHistoryPage />,
       },
     ],
   },
