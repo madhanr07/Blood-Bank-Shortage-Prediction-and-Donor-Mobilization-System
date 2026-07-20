@@ -5,14 +5,18 @@ import com.bloodbank.dto.response.DonationResponse;
 import com.bloodbank.entity.Donation;
 import com.bloodbank.entity.Donor;
 import com.bloodbank.entity.Staff;
+import com.bloodbank.entity.User;
 import com.bloodbank.exception.ResourceNotFoundException;
 import com.bloodbank.mapper.DonationMapper;
 import com.bloodbank.repository.DonationRepository;
 import com.bloodbank.repository.DonorRepository;
 import com.bloodbank.repository.StaffRepository;
+import com.bloodbank.repository.UserRepository;
 import com.bloodbank.service.AuditLogService;
 import com.bloodbank.service.DonationService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +30,7 @@ public class DonationServiceImpl implements DonationService {
     private final DonationRepository donationRepository;
     private final DonorRepository donorRepository;
     private final StaffRepository staffRepository;
+    private final UserRepository userRepository;
     private final DonationMapper donationMapper;
     private final AuditLogService auditLogService;
 
@@ -35,8 +40,15 @@ public class DonationServiceImpl implements DonationService {
         Donor donor = donorRepository.findById(request.getDonorId())
                 .orElseThrow(() -> new ResourceNotFoundException("Donor not found with id: " + request.getDonorId()));
 
-        Staff staff = staffRepository.findById(1L)
-                .orElseThrow(() -> new ResourceNotFoundException("Staff not found"));
+        // Get authenticated user from SecurityContextHolder
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+        
+        Staff staff = staffRepository.findByUserId(user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Staff not found for user: " + email));
 
         Donation donation = donationMapper.toEntity(request, donor, staff);
         donation = donationRepository.save(donation);
@@ -44,7 +56,7 @@ public class DonationServiceImpl implements DonationService {
         donor.setLastDonationDate(request.getDonationDate());
         donorRepository.save(donor);
 
-        auditLogService.logAudit(staff.getUser().getId(), "Donation", "CREATE", 
+        auditLogService.logAudit(user.getId(), "Donation", "CREATE", 
                 "Donation recorded for donor: " + donor.getDonorCode(), "SYSTEM");
 
         return donationMapper.toResponse(donation);
