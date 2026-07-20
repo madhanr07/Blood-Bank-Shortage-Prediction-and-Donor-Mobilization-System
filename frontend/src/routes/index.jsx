@@ -1,12 +1,15 @@
 import { createBrowserRouter } from 'react-router-dom';
 import ProtectedRoute from '../components/common/ProtectedRoute';
 import AdminLayout from '../components/layout/AdminLayout';
+import StaffLayout from '../components/layout/StaffLayout';
 import LandingPage from '../pages/LandingPage';
 import AdminLoginPage from '../pages/auth/AdminLoginPage';
+import StaffLoginPage from '../pages/auth/StaffLoginPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import StaffManagementPage from '../pages/admin/StaffManagementPage';
 import AddStaffPage from '../pages/admin/AddStaffPage';
 import EditStaffPage from '../pages/admin/EditStaffPage';
+import StaffDashboardPage from '../pages/staff/StaffDashboardPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 const router = createBrowserRouter([
@@ -17,6 +20,10 @@ const router = createBrowserRouter([
   {
     path: '/admin/login',
     element: <AdminLoginPage />,
+  },
+  {
+    path: '/staff/login',
+    element: <StaffLoginPage />,
   },
   {
     path: '/admin',
@@ -41,6 +48,20 @@ const router = createBrowserRouter([
       {
         path: 'staff/edit/:id',
         element: <EditStaffPage />,
+      },
+    ],
+  },
+  {
+    path: '/staff',
+    element: (
+      <ProtectedRoute requiredRole="STAFF">
+        <StaffLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: 'dashboard',
+        element: <StaffDashboardPage />,
       },
     ],
   },
