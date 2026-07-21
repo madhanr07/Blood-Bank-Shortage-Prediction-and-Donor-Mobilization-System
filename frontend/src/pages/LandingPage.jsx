@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Box, Typography, Button, Card, CardContent, Grid, Fade, Chip } from '@mui/material';
-import { Bloodtype, AdminPanelSettings, Badge, PersonAdd, Login, VolunteerActivism } from '@mui/icons-material';
+import { Bloodtype, AdminPanelSettings, Badge, Login, VolunteerActivism } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 const LandingPage = () => {
@@ -18,18 +18,10 @@ const LandingPage = () => {
     {
       title: 'Staff Login',
       description: 'Staff portal for blood bank operations',
-      icon: <Badge sx={{ fontSize: 48, color: 'secondary.main', mb: 2 }} />,
+      icon: <Badge sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />,
       path: '/staff/login',
-      variant: 'outlined',
-      color: 'secondary',
-    },
-    {
-      title: 'Donor Register',
-      description: 'Register as a new blood donor',
-      icon: <PersonAdd sx={{ fontSize: 48, color: 'success.main', mb: 2 }} />,
-      path: '/register',
-      variant: 'outlined',
-      color: 'success',
+      variant: 'contained',
+      color: 'primary',
     },
     {
       title: 'Donor Login',
@@ -83,9 +75,9 @@ const LandingPage = () => {
         </Fade>
 
         <Fade in={true} timeout={1500}>
-          <Grid container spacing={4} sx={{ mb: 8 }}>
+          <Grid container spacing={4} sx={{ mb: 8, justifyContent: 'center' }}>
             {actionCards.map((card, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
+              <Grid item xs={12} sm={6} md={4} key={index}>
                 <Card
                   sx={{
                     height: '100%',
