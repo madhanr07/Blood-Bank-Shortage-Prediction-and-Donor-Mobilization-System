@@ -15,12 +15,17 @@ import DonorManagementPage from '../pages/staff/DonorManagementPage';
 import RecordDonationPage from '../pages/staff/RecordDonationPage';
 import InventoryDashboardPage from '../pages/staff/InventoryDashboardPage';
 import DonationHistoryPage from '../pages/staff/DonationHistoryPage';
+import DonorRegistrationPage from '../pages/public/DonorRegistrationPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <LandingPage />,
+  },
+  {
+    path: '/register',
+    element: <DonorRegistrationPage />,
   },
   {
     path: '/admin/login',

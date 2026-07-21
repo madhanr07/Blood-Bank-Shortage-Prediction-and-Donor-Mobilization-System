@@ -1,6 +1,6 @@
 import React from 'react';
-import { Container, Box, Typography, Button, Card, CardContent, Grid, Fade } from '@mui/material';
-import { Bloodtype, AdminPanelSettings, Badge, PersonAdd, Login } from '@mui/icons-material';
+import { Container, Box, Typography, Button, Card, CardContent, Grid, Fade, Chip } from '@mui/material';
+import { Bloodtype, AdminPanelSettings, Badge, PersonAdd, Login, VolunteerActivism } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 const LandingPage = () => {
@@ -27,7 +27,7 @@ const LandingPage = () => {
       title: 'Donor Register',
       description: 'Register as a new blood donor',
       icon: <PersonAdd sx={{ fontSize: 48, color: 'success.main', mb: 2 }} />,
-      path: '/donor/register',
+      path: '/register',
       variant: 'outlined',
       color: 'success',
     },
@@ -57,6 +57,28 @@ const LandingPage = () => {
               A modern healthcare solution for managing blood bank operations, donor registrations,
               and intelligent blood shortage prediction using artificial intelligence.
             </Typography>
+            
+            <Box sx={{ mt: 4 }}>
+              <Button
+                variant="contained"
+                size="large"
+                onClick={() => navigate('/register')}
+                startIcon={<VolunteerActivism />}
+                sx={{
+                  px: 4,
+                  py: 1.5,
+                  fontSize: '1.1rem',
+                  bgcolor: 'error.main',
+                  '&:hover': { bgcolor: 'error.dark' },
+                }}
+              >
+                Become a Donor
+              </Button>
+              <Chip
+                label="Join 1000+ donors"
+                sx={{ ml: 2, bgcolor: 'success.light', color: 'success.dark' }}
+              />
+            </Box>
           </Box>
         </Fade>
 
