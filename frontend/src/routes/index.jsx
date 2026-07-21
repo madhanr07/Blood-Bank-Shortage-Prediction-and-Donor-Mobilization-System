@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom';
+import { Box, Typography } from '@mui/material';
 import ProtectedRoute from '../components/common/ProtectedRoute';
 import AdminLayout from '../components/layout/AdminLayout';
 import StaffLayout from '../components/layout/StaffLayout';
@@ -16,6 +17,7 @@ import RecordDonationPage from '../pages/staff/RecordDonationPage';
 import InventoryDashboardPage from '../pages/staff/InventoryDashboardPage';
 import DonationHistoryPage from '../pages/staff/DonationHistoryPage';
 import DonorRegistrationPage from '../pages/public/DonorRegistrationPage';
+import DonorLoginPage from '../pages/public/DonorLoginPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 const router = createBrowserRouter([
@@ -26,6 +28,10 @@ const router = createBrowserRouter([
   {
     path: '/register',
     element: <DonorRegistrationPage />,
+  },
+  {
+    path: '/donor/login',
+    element: <DonorLoginPage />,
   },
   {
     path: '/admin/login',
@@ -92,6 +98,32 @@ const router = createBrowserRouter([
       {
         path: 'donations/history',
         element: <DonationHistoryPage />,
+      },
+    ],
+  },
+  {
+    path: '/donor',
+    element: (
+      <ProtectedRoute requiredRole="DONOR">
+        <Box sx={{ p: 4 }}>
+          <Typography variant="h4">Donor Dashboard - Coming Soon</Typography>
+          <Typography variant="body1" sx={{ mt: 2 }}>
+            Your donor portal is being developed. Please check back later.
+          </Typography>
+        </Box>
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: 'dashboard',
+        element: (
+          <Box sx={{ p: 4 }}>
+            <Typography variant="h4">Donor Dashboard - Coming Soon</Typography>
+            <Typography variant="body1" sx={{ mt: 2 }}>
+              Your donor portal is being developed. Please check back later.
+            </Typography>
+          </Box>
+        ),
       },
     ],
   },

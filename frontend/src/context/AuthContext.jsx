@@ -35,8 +35,10 @@ export const AuthProvider = ({ children }) => {
       }
 
       const { data } = response;
-      const { token, role } = data;
-      const userRole = role || 'ADMIN';
+      const { token, role, userType: responseUserType } = data;
+      
+      // Use userType for donors, role for admin/staff
+      const userRole = userType === 'donor' ? responseUserType : (role?.name || role || 'ADMIN');
 
       authService.storeAuthData(token, data, userRole);
       setUser(data);
